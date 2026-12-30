@@ -10,7 +10,7 @@ It publishes, at `https://<your-name>.github.io/<your-repo>/`:
 | `board.txt` | BTS `btsStaffBoard` | Board rows: name, title, picture cell (built from `board.tsv`) |
 | `atlas.png` | BTS `btsStaffBoard` | Every staff picture in one image (one download instead of one per person) |
 
-VRChat only loads text and images from allowlisted hosts. `*.github.io` is one; `raw.githubusercontent.com` is not, so always use the Pages URLs. Players must have **Allow Untrusted URLs** on to see downloaded lists.
+VRChat loads text and images from hosts on its allowlist for every player; other hosts only load for players who turned on **Allow Untrusted URLs**. `*.github.io` is on the list; `raw.githubusercontent.com` is not, so always use the Pages URLs. VRChat loads one text file and one image every 5 seconds per world, so downloads queue behind each other.
 
 ## Setting it up
 
@@ -27,13 +27,13 @@ VRChat only loads text and images from allowlisted hosts. `*.github.io` is one; 
 
 The example names, titles and pictures are placeholders: replace them. (`doggobrutus` is in the example list so the BTS demo world shows one staff member "in this instance" when tested in ClientSim.)
 
-To check a change locally: `pip install pillow`, then `python tools/build_site.py` and look in `_site/`.
+To check a change locally (Python 3): `pip install pillow`, then `python tools/build_site.py` and look in `_site/`.
 
 ## In your world
 
-Needs BTS 3.1.0 or later, with CommonTXL and AccessTXL (the VCC installs them with BTS).
+Needs [BTS](https://github.com/PupBrutus/BrutusTagSystem) 3.1.0 or later, with TXL - CommonTXL 2.1.1+ and TXL - AccessTXL 1.3.0+. In the VCC, add both listings (`https://pupbrutus.github.io/BrutusTagSystem/index.json` and Texelsaur's `https://vrctxl.github.io/VPM/index.json`) and add *Brutus Tag System*: the VCC installs CommonTXL and AccessTXL with it.
 
-1. **Staff list.** Add an AccessTXL `AccessControlRemoteUserList` and set its URL to `https://<your-name>.github.io/<your-repo>/staff`. Add an `AccessControlUserList` with a few names as a fallback for when the download fails. Use both as sources of your staff `AccessControl` for staff-only areas.
+1. **Staff list.** Add an AccessTXL `AccessControlRemoteUserList` (the *Remote Whitelist* prefab in `Packages/TXL - AccessTXL/Runtime/Prefabs/User Lists/`), leave its format as one name per line, and set its URL to `https://<your-name>.github.io/<your-repo>/staff`. Add an `AccessControlUserList` (*Static Whitelist*) with a few names as a fallback for when the download fails. Use both as sources of your staff `AccessControl` for staff-only areas.
 2. **Staff tag.** Add `btsAccessTagSource` and put the two lists above in *Lists*. On `btsTagDisplay`, set *Auto Tag Source* to it and *Auto Tag Id* to your Staff tag. Never add a keypad (`AccessControlDynamicUserList`) list: anyone who learns the code would get a tag that tells everyone they're staff. BTS removes one if you try.
 3. **Staff board.** On `btsStaffBoard`, set *Board Url* to `https://<your-name>.github.io/<your-repo>/board.txt` and *Atlas Url* to `.../atlas.png`. See the BTS README, "Staff board", for the displays.
 
