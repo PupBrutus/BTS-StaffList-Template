@@ -33,9 +33,19 @@ To check a change locally (Python 3): `pip install pillow`, then `python tools/b
 
 Needs [BTS](https://github.com/PupBrutus/BrutusTagSystem) 3.1.0 or later, with TXL - CommonTXL 2.1.1+ and TXL - AccessTXL 1.3.0+. In the VCC, add both listings (`https://pupbrutus.github.io/BrutusTagSystem/index.json` and Texelsaur's `https://vrctxl.github.io/VPM/index.json`) and add *Brutus Tag System*: the VCC installs CommonTXL and AccessTXL with it.
 
-1. **Staff list.** Add an AccessTXL `AccessControlRemoteUserList` (the *Remote Whitelist* prefab in `Packages/TXL - AccessTXL/Runtime/Prefabs/User Lists/`), leave its format as one name per line, and set its URL to `https://<your-name>.github.io/<your-repo>/staff`. Add an `AccessControlUserList` (*Static Whitelist*) with a few names as a fallback for when the download fails. Use both as sources of your staff `AccessControl` for staff-only areas.
-2. **Staff tag.** Add `btsAccessTagSource` and put the two lists above in *Lists*. On `btsTagDisplay`, set *Auto Tag Source* to it and *Auto Tag Id* to your Staff tag. Never add a keypad (`AccessControlDynamicUserList`) list: anyone who learns the code would get a tag that tells everyone they're staff. BTS removes one if you try.
-3. **Staff board.** On `btsStaffBoard`, set *Board Url* to `https://<your-name>.github.io/<your-repo>/board.txt` and *Atlas Url* to `.../atlas.png`. See the BTS README, "Staff board", for the displays.
+1. **Staff list.** Add an AccessTXL `AccessControlRemoteUserList` (the *Remote Whitelist* prefab in `Packages/TXL - AccessTXL/Runtime/Prefabs/User Lists/`), leave its format as one name per line, and set its URL to `https://<your-name>.github.io/<your-repo>/staff`. Add an `AccessControlUserList` (*Static Whitelist*) with a few names as a fallback for when the download fails. Optional: for staff-only areas, also add both lists as user sources of an AccessTXL `AccessControl`.
+2. **Staff tag** (a "Staff" tag that appears above staff members' heads automatically; they don't pick it from the menu).
+   1. Make sure your tag config has a Staff tag and note its **tag id**: its position in the config's *Tag Sprites* list, counting from 0. BTS's example config already ends with `Staff.png` as tag **31**. If you use your own config, append a Staff image and bake (**Tools > Brutus Tag System > Bake Tag Meshes**). Don't make a menu button for it.
+   2. In your scene, create an empty GameObject that stays active (for example `Staff Tag Source`) and add the **btsAccessTagSource** component (Add Component > search "btsAccessTagSource").
+   3. In its *Lists* field, set the size to 2 and drag in the two list objects from step 1: the Remote Whitelist and the Static Whitelist.
+   4. Select `btsTagDisplay` (inside the BTS prefab in your scene). Drag `Staff Tag Source` into *Auto Tag Source*, and type the tag id from step 1 into *Auto Tag Id* (for example `31`).
+   5. Build & Test with a name from your `staff` file: that player gets the Staff tag on top of their own tags.
+
+   Never put a keypad list (`AccessControlDynamicUserList`) in *Lists*: anyone who learns the code would get a tag that tells everyone they're staff. BTS removes one if you try. Full details: the BTS README, "Auto tag".
+3. **Staff board** (optional: a panel listing your staff, who is in the instance, and where).
+   1. Create an empty GameObject that stays active (for example `Staff Board Data`) and add the **btsStaffBoard** component.
+   2. Set *Board Url* to `https://<your-name>.github.io/<your-repo>/board.txt` and *Atlas Url* to `https://<your-name>.github.io/<your-repo>/atlas.png`.
+   3. Build the display itself (UI rows with a **btsStaffBoardView**) and add it to the board's *Views*. The BTS README, "Staff board", explains the rows; the BTS demo scene (`Demo/TagSetupScene`, *Staff Board (wall)*) has a finished one you can copy.
 
 Who appears where is decided on each player's own client from the downloaded list, so a modded client can't make itself look like staff to others. The board is display only; the tag and the access lists are what count.
 
